@@ -1,10 +1,11 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route} from 'react-router-dom';
 import Header from './components/Header';
 import CreateNote from './pages/CreateNote';
 import ViewNotes from './pages/ViewNotes';
 
 function App() {
   return (
+    
     <Router>
       <div className="min-h-screen bg-gray-50">
         <Header />
@@ -16,6 +17,7 @@ function App() {
         </main>
       </div>
     </Router>
+    
   );
 }
 
