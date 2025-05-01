@@ -10,8 +10,9 @@ const CreateNote = () => {
         <p className="text-gray-600">
           Jot down your thoughts, ideas, or reminders
         </p>
+    
       </div>
-
+       
       <CreateNoteForm />
     </div>
   );
