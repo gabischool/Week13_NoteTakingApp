@@ -4,6 +4,7 @@ const NoteCard = ({ note, onDelete }) => {
   const { id, title, content } = note;
 
   return (
+    
     <div
       className="relative"
       style={{
@@ -39,6 +40,14 @@ const NoteCard = ({ note, onDelete }) => {
             <Trash2 size={18} />
           </button>
         </div>
+        <div
+  className="rounded p-4 shadow"
+  style={{ backgroundColor: note.color || "#fef08a" }}
+>
+  <h3 className="text-lg font-bold mb-2">{note.title}</h3>
+  <p className="text-gray-800">{note.content}</p>
+</div>
+
         <div className="flex-grow mb-2">
           <p
             className="text-base whitespace-pre-line"
