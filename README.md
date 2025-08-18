@@ -45,7 +45,7 @@
 ### Task 3: Stretch Goals
 
 - [ ] Add a rich text editor for note content
-- [ ] Implement note categories/tags
+- [ ] Implement note categories/tags ✅
 - [ ] Add a search functionality for notes
 - [ ] Implement note editing and deletion
 - [ ] Add a dark mode toggle
