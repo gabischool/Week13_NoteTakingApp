@@ -4,6 +4,8 @@ import NoteCard from "../components/NoteCard";
 import { StickyNote, Trash2 } from "lucide-react";
 import axios from "axios";
 import { Link } from "react-router-dom";
+
+
 const ViewNotes = () => {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -27,6 +29,7 @@ const ViewNotes = () => {
     loadNotes();
   }, []);
 
+
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this note?")) {
       return;
@@ -38,6 +41,26 @@ const ViewNotes = () => {
     } catch (err) {
       console.error("Error deleting note:", err);
       alert("Failed to delete note. Please try again.");
+    }
+  };
+
+  const handleEdit = async (id) => {
+    const title = prompt("Enter new title:");
+    const content = prompt("Enter new content:");
+
+    if (!title || !content) return; // user canceled
+
+    try {
+      const res = await axios.put(`http://localhost:3001/api/notes/${id}`, {
+        title,
+        content,
+      });
+
+
+      setNotes(notes.map((note) => (note.id === id ? res.data : note)));
+    } catch (err) {
+      console.error("Error updating note:", err);
+      alert("Failed to update note. Please try again.");
     }
   };
 
@@ -98,7 +121,9 @@ const ViewNotes = () => {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {notes.map((note) => (
-          <NoteCard key={note.id} note={note} onDelete={handleDelete} />
+     
+          <NoteCard key={note.id} note={note} onDelete={handleDelete}   onEdit={handleEdit}/>
+
         ))}
       </div>
     </div>
