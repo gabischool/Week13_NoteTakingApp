@@ -35,7 +35,7 @@ const Header = () => {
               }`}
             >
               <List size={18} />
-              <span>View All</span>
+              <span>View Notes</span>
             </Link>
           </div>
         </nav>
