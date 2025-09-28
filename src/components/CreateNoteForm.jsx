@@ -43,7 +43,7 @@ const CreateNoteForm = ({ onSubmitSuccess }) => {
     setSubmitError("");
 
     try {
-      await axios.post("http://localhost:3001/api/notes", data, {
+      await axios.post("http://localhost:5173/api/notes", data, {
         headers: { "Content-Type": "application/json" },
       });
       setSubmitSuccess(true);
