@@ -1,4 +1,11 @@
 import CreateNoteForm from "../components/CreateNoteForm";
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
+import { noteSchema } from "../schema/notes"
 
 const CreateNote = () => {
   return (
